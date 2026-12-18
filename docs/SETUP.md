@@ -32,12 +32,13 @@ Keep a private note (password manager) with each value as you create it.
 
 ### 1d. Twilio — voice
 1. Sign up at https://www.twilio.com/try-twilio. Verify your own mobile number when asked.
-2. Redeem the hackathon promo code: **Admin (top right) → Billing → Promo code** (request form closes **22 Jan 2027**).
+2. Redeem the hackathon promo code (request form closes **22 Jan 2027**). On a trial account: click **Upgrade** at the top of the Console → in the funding step choose **promo code** → enter it → keep **Auto Recharge OFF** so you are never charged. Twilio asks for card details even with a promo code. On an upgraded account: **Billing → Add funds → Redeem promo code**.
 3. **Accept the AI addendum (calls fail with error 95250 without it):**
    Console → **Voice → Settings → General → Privacy & Security** → tick **Predictive and Generative AI/ML Features Addendum** → **Save**.
 4. Console home → **Account Info**: copy **Account SID** → `TWILIO_ACCOUNT_SID`, **Auth Token** → `TWILIO_AUTH_TOKEN`.
 5. **Account → API keys & tokens → Create API key** → type **Standard**, name `bankersvoice-browser` → copy **SID** → `TWILIO_API_KEY_SID` and **Secret** → `TWILIO_API_KEY_SECRET` (secret shown once).
-6. Buy/claim a number (**Phone Numbers → Buy a number**, voice-capable) → `TWILIO_PHONE_NUMBER` in E.164, e.g. `+15551234567`. Only needed for the admin "call a real phone" feature; browser calls work without it.
+6. Buy/claim a number (**Phone Numbers → Manage → Buy a number**, voice-capable) → `TWILIO_PHONE_NUMBER` in E.164, e.g. `+15551234567`. Only needed for the admin "call a real phone" feature; browser calls work without it.
+   Twilio's India rules say calls *to* Indian mobiles must come *from* a non-Indian number, so pick a **US** number. Then enable India: **Voice → Settings → Geo permissions → India** ✓ → Save.
 7. `ALLOWED_DIAL_NUMBERS` = comma-separated E.164 numbers the admin page may call, e.g. `+9198XXXXXXXX`. On a trial account these must also be **Verified Caller IDs** (Phone Numbers → Verified Caller IDs).
 8. The **TwiML App** (`TWILIO_TWIML_APP_SID`) is created in step 4, after the first deploy.
 
@@ -48,7 +49,7 @@ Keep a private note (password manager) with each value as you create it.
 ### 1f. Your own secrets
 Generate four long random strings. In PowerShell, run this once per secret:
 ```powershell
-[Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); -join ($b | ForEach-Object { $_.ToString('x2') })
 ```
 Use them for `SESSION_SIGNING_SECRET`, `IP_HASH_SALT`, `EVAL_TOKEN`, and pick a passphrase for `ADMIN_PASSCODE` (12+ characters).
 
