@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-line: #E2E8F0;
+  --color-navy: #1E3A8A;
+  --color-focus: #2563EB;
+  --color-priya: #0F766E;
+  --color-arjun: #B45309;
+  --color-meera: #7C3AED;
+  --color-rao: #1E40AF;
+  --color-greeter: #475569;
+  --color-ok: #15803D;
+  --color-warn: #B45309;
+  --color-danger: #B91C1C;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html { background: var(--color-bg); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes bv-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--ring, rgba(30,58,138,.35)); } 50% { box-shadow: 0 0 0 14px rgba(0,0,0,0); } }
+.bv-speaking { animation: bv-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bv-speaking { animation: none; }
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
