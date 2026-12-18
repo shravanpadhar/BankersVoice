@@ -32,7 +32,8 @@ Keep a private note (password manager) with each value as you create it.
 
 ### 1d. Twilio — voice
 1. Sign up at https://www.twilio.com/try-twilio. Verify your own mobile number when asked.
-2. Redeem the hackathon promo code (request form closes **22 Jan 2027**). On a trial account: click **Upgrade** at the top of the Console → in the funding step choose **promo code** → enter it → keep **Auto Recharge OFF** so you are never charged. Twilio asks for card details even with a promo code. On an upgraded account: **Billing → Add funds → Redeem promo code**.
+2. **Get** the $25 hackathon promo code: register for the hackathon at https://twilio.devpost.com → open its **Resources** tab → fill in the Twilio promo code request form (closes **22 Jan 2027**) → the code arrives by email. Free trials do **not** include ConversationRelay, so voice will not work without it.
+   **Redeem** it: first try **Billing → Redeem promo code**. If the Console only offers an upgrade, then on a trial account: click **Upgrade** at the top of the Console → in the funding step choose **promo code** → enter it → keep **Auto Recharge OFF** so you are never charged. Twilio asks for card details even with a promo code. On an upgraded account: **Billing → Add funds → Redeem promo code**.
 3. **Accept the AI addendum (calls fail with error 95250 without it):**
    Console → **Voice → Settings → General → Privacy & Security** → tick **Predictive and Generative AI/ML Features Addendum** → **Save**.
 4. Console home → **Account Info**: copy **Account SID** → `TWILIO_ACCOUNT_SID`, **Auth Token** → `TWILIO_AUTH_TOKEN`.
